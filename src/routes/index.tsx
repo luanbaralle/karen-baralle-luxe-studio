@@ -651,12 +651,12 @@ function Footer() {
       <div className="mx-auto max-w-7xl mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
         <div>© 2026 Karen Baralle. Todos os direitos reservados.</div>
         <a
-          href="https://wa.me/5513996058089?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Studio%2021%20e%20tenho%20interesse%20em%20desenvolver%20uma%20solu%C3%A7%C3%A3o%20digital."
+          href="https://wa.me/5513996058089?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Karen%20Baralle%20e%20tenho%20interesse%20em%20desenvolver%20uma%20solu%C3%A7%C3%A3o%20digital."
           target="_blank"
           rel="noreferrer"
           className="tracking-luxe uppercase text-[10px] hover:text-gold transition-colors"
         >
-          Desenvolvido por Raise One Soluções
+          Vi o site da Karen Baralle...
         </a>
       </div>
     </footer>
