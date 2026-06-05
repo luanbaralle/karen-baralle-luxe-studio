@@ -3,6 +3,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+import { nitro } from "nitro/vite";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
@@ -36,6 +37,7 @@ export default defineConfig(({ mode }) => {
           },
         },
       }),
+      nitro({ preset: "vercel" }),
       viteReact(),
       tailwindcss(),
       tsconfigPaths({ projects: ["./tsconfig.json"] }),
