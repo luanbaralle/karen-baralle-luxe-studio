@@ -21,6 +21,10 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Vídeos fonte (produção usa public/hero/)
+src/assets/hero.mp4
+src/assets/Background Hero Mobile KB Beauty (2) (1).mp4
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
