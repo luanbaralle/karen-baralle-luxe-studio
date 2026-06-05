@@ -213,14 +213,13 @@ function Marquee() {
   const items = ["Loiros Premium", "Mega Hair", "Morena Iluminada", "Correção de Cor", "Cortes Sofisticados", "Alisamentos"];
   return (
     <div className="relative border-y border-border overflow-hidden bg-background/50">
-      <div className="flex gap-16 py-6 whitespace-nowrap animate-[shimmer_30s_linear_infinite]" style={{ animation: "marquee 40s linear infinite" }}>
-        {[...items, ...items, ...items].map((t, i) => (
-          <span key={i} className="font-display text-xl md:text-2xl text-muted-foreground/60 italic">
-            {t} <span className="text-gold mx-8">✦</span>
+      <div className="flex w-max gap-6 md:gap-16 py-5 md:py-6 whitespace-nowrap services-marquee-track">
+        {[...items, ...items].map((t, i) => (
+          <span key={i} className="flex-shrink-0 font-display text-xl md:text-2xl text-muted-foreground/60 italic">
+            {t} <span className="text-gold mx-4 md:mx-8">✦</span>
           </span>
         ))}
       </div>
-      <style>{`@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-33.33%) } }`}</style>
     </div>
   );
 }
