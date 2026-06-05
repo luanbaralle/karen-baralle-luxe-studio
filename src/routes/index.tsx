@@ -7,24 +7,24 @@ import {
   Crown,
   Wand2,
   Droplets,
-  Star,
-  Instagram,
+  AtSign,
   MessageCircle,
   MapPin,
-  ArrowRight,
   Menu,
   X,
 } from "lucide-react";
 import { Reveal } from "@/components/landing/Reveal";
+import { HeroBackground } from "@/components/landing/HeroBackground";
+import { BrandLogo } from "@/components/landing/BrandLogo";
+import { PortfolioSection } from "@/components/landing/PortfolioSection";
+import { ReviewsTicker } from "@/components/landing/ReviewsTicker";
+import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
+import { CTAButton } from "@/components/landing/CTAButton";
+import { whatsappLink, whatsappServiceLink } from "@/lib/whatsapp";
 
-import heroBlonde from "@/assets/hero-blonde.jpg";
-import karenPortrait from "@/assets/karen-portrait.jpg";
-import studio21 from "@/assets/studio-21.jpg";
-import studioDetail from "@/assets/studio-detail.jpg";
+import karenPortrait from "@/assets/Karen Baralle.png";
+import studioAbout from "@/assets/about.jpg";
 import blondeDetail from "@/assets/blonde-detail.jpg";
-import t1 from "@/assets/transform-1.jpg";
-import t2 from "@/assets/transform-2.jpg";
-import t3 from "@/assets/transform-3.jpg";
 import experience from "@/assets/experience.jpg";
 
 export const Route = createFileRoute("/")({
@@ -37,8 +37,6 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const WHATS = "https://wa.me/5513999999999?text=Ol%C3%A1%20Karen%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o";
-
 function Landing() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -48,11 +46,12 @@ function Landing() {
       <About />
       <Specialties />
       <Experience />
-      <Transformations />
-      <Testimonials />
+      <PortfolioSection />
+      <ReviewsTicker />
       <Studio />
       <FinalCTA />
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
@@ -83,9 +82,9 @@ function Header() {
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10 flex items-center justify-between">
         <a href="#hero" className="flex items-center gap-3 group">
-          <span className="font-display text-2xl tracking-tight gradient-gold-text">KB</span>
-          <span className="hidden sm:inline-block h-4 w-px bg-border" />
-          <span className="hidden sm:inline-block text-[10px] tracking-luxe uppercase text-muted-foreground group-hover:text-gold transition-colors">
+          <BrandLogo variant="mark" className="group-hover:opacity-90 transition-opacity" />
+          <span className="h-3 sm:h-4 w-px bg-border" />
+          <span className="text-[9px] sm:text-[10px] tracking-luxe uppercase text-muted-foreground group-hover:text-gold transition-colors">
             Karen Baralle
           </span>
         </a>
@@ -99,14 +98,14 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={WHATS}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-luxe uppercase border border-gold/40 text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-500"
+          <CTAButton
+            href={whatsappLink()}
+            variant="ghost"
+            showArrow
+            className="hidden md:inline-flex"
           >
-            Agendar Avaliação <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+            Agende Seu Horário
+          </CTAButton>
           <button
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden p-2 text-foreground"
@@ -125,14 +124,9 @@ function Header() {
                 {label}
               </a>
             ))}
-            <a
-              href={WHATS}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 text-xs tracking-luxe uppercase border border-gold/40 text-gold"
-            >
-              Agendar Avaliação
-            </a>
+            <CTAButton href={whatsappLink()} variant="ghost" className="mt-2 w-full">
+              Agende Seu Horário
+            </CTAButton>
           </div>
         </div>
       )}
@@ -143,72 +137,70 @@ function Header() {
 /* ───────── Hero ───────── */
 function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* background */}
-      <div className="absolute inset-0">
-        <img
-          src={heroBlonde}
-          alt="Transformação capilar premium por Karen Baralle"
-          className="w-full h-full object-cover animate-slow-zoom"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-background/30" />
-        <div className="absolute inset-0 gradient-radial opacity-50" />
-      </div>
+    <section id="hero" className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
+      <HeroBackground />
 
-      {/* content */}
-      <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10 pt-32 pb-24 text-center">
-        <div className="animate-fade-up inline-flex items-center gap-2 glass-gold px-4 py-2 rounded-full text-[10px] md:text-xs tracking-luxe uppercase text-gold mb-10">
-          <Sparkles className="w-3 h-3" /> Atendimento Exclusivo no Studio 21
+      <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10 pt-28 pb-28 sm:pt-32 sm:pb-32 text-center">
+        <div className="animate-fade-up inline-flex items-center gap-2 glass-gold px-4 py-2 rounded-full text-[10px] md:text-xs tracking-luxe uppercase text-gold mb-8 md:mb-10">
+          <Sparkles className="w-3 h-3" /> Transformações que Encantam
         </div>
 
-        <h1 className="animate-fade-up delay-100 font-display text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.02] text-foreground max-w-5xl mx-auto">
-          Loiros sofisticados <br className="hidden sm:block" />
-          <span className="italic font-light gradient-gold-text">para mulheres</span>{" "}
-          <br className="hidden sm:block" />
-          que não aceitam resultados comuns.
+        <h1 className="animate-fade-up delay-100 max-w-5xl mx-auto leading-[1.05]">
+          <span className="block font-sans font-light text-[2.2rem] sm:text-5xl md:text-6xl lg:text-7xl text-foreground tracking-tight">
+            Descubra sua
+          </span>
+          <span className="block mt-2 font-display italic text-[2.8rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] gradient-gold-text drop-shadow-[0_0_48px_oklch(0.78_0.12_82/0.45)]">
+            Nova Versão
+          </span>
         </h1>
 
-        <p className="animate-fade-up delay-200 mt-8 max-w-2xl mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">
-          Atendimento personalizado com Karen Baralle, especialista em loiros premium,
-          mega hair e transformações capilares em Itanhaém.
+        <p className="animate-fade-up delay-200 mt-8 max-w-2xl mx-auto text-[15px] md:text-lg text-foreground/95 md:text-muted-foreground leading-relaxed font-light md:font-normal">
+          Referência em Itanhaém para loiros de alto padrão, cortes sofisticados e mega hair.
+          Um atendimento exclusivo, técnico e com hora marcada para quem não abre mão da excelência.
         </p>
 
-        <div className="animate-fade-up delay-300 mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={WHATS}
-            target="_blank"
-            rel="noreferrer"
-            className="group relative inline-flex items-center gap-3 px-9 py-4 bg-gold text-primary-foreground text-xs tracking-luxe uppercase font-medium shadow-gold hover:shadow-[0_30px_80px_-20px_oklch(0.78_0.12_82/0.6)] transition-all duration-500"
-          >
-            Agendar Avaliação
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </a>
-          <a
-            href="#transformacoes"
-            className="inline-flex items-center gap-3 px-9 py-4 border border-border text-xs tracking-luxe uppercase text-foreground hover:border-gold hover:text-gold transition-all duration-500"
-          >
-            Ver Transformações
-          </a>
+        <div className="animate-fade-up delay-300 mt-12 flex flex-col items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <CTAButton href={whatsappLink()} showWhatsApp showArrow>
+              Agende Seu Horário
+            </CTAButton>
+            <CTAButton href="#transformacoes" variant="outline" external={false}>
+              Ver Transformações
+            </CTAButton>
+          </div>
+          <p className="text-[11px] text-foreground/70 md:text-muted-foreground">
+            Resposta rápida pelo WhatsApp · Studio 21, Itanhaém
+          </p>
         </div>
 
         {/* micro proofs */}
-        <div className="animate-fade-up delay-500 mt-20 grid grid-cols-3 gap-4 md:gap-12 max-w-3xl mx-auto">
+        <div className="animate-fade-up delay-500 mt-16 md:mt-20 grid w-full max-w-3xl grid-cols-3 gap-2 sm:gap-4 md:gap-12 mx-auto px-1 sm:px-0">
           {[
-            ["+500", "transformações realizadas"],
-            ["25 anos", "de experiência técnica"],
-            ["Exclusivo", "por horário marcado"],
-          ].map(([k, v]) => (
-            <div key={k} className="text-center">
-              <div className="font-display text-2xl md:text-4xl gradient-gold-text">{k}</div>
-              <div className="mt-2 text-[10px] md:text-xs tracking-luxe uppercase text-muted-foreground">{v}</div>
+            { value: "+500", lines: ["transformações", "realizadas"] },
+            { value: "25 anos", lines: ["de experiência", "técnica"] },
+            { value: "Exclusivo", lines: ["por horário", "marcado"] },
+          ].map((stat) => (
+            <div
+              key={stat.value}
+              className="min-w-0 flex flex-col items-center justify-center text-center px-1 py-2 md:px-0 md:py-0"
+            >
+              <div className="font-display text-lg sm:text-2xl md:text-4xl gradient-gold-text leading-none">
+                {stat.value}
+              </div>
+              <div className="mt-2 w-full space-y-0.5 text-[8px] sm:text-[10px] md:text-xs uppercase text-muted-foreground leading-tight md:tracking-luxe">
+                {stat.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
       </div>
 
       {/* scroll cue */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-fade-in delay-700">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 animate-fade-in delay-700">
         <span className="text-[10px] tracking-luxe uppercase text-muted-foreground">Role</span>
         <div className="w-px h-12 bg-gradient-to-b from-gold to-transparent" />
       </div>
@@ -266,7 +258,8 @@ function About() {
             <div className="mt-8 space-y-6 text-muted-foreground leading-relaxed text-[15px] md:text-base max-w-xl">
               <p>
                 Após anos à frente do <span className="text-foreground">KB Beauty Lounge</span>, Karen Baralle
-                inicia uma nova fase atendendo exclusivamente no Studio 21 em Itanhaém.
+                inicia uma nova fase atendendo exclusivamente no{" "}
+                <span className="text-foreground">Studio 21</span> — Av. Rui Barbosa, 780, Centro, Itanhaém.
               </p>
               <p>
                 Reconhecida por sua excelência em loiros sofisticados, mega hair e transformações capilares,
@@ -336,6 +329,14 @@ function Specialties() {
                   </div>
                   <h3 className="mt-8 font-display text-2xl md:text-3xl">{title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground max-w-sm">{desc}</p>
+                  <a
+                    href={whatsappServiceLink(title)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-6 inline-flex text-[10px] tracking-luxe uppercase text-gold hover:text-gold-soft transition-colors"
+                  >
+                    Agendar este serviço →
+                  </a>
                   <div className="mt-8 hairline w-12 group-hover:w-full transition-all duration-700" />
                 </div>
               </div>
@@ -399,123 +400,6 @@ function Experience() {
   );
 }
 
-/* ───────── Transformations ───────── */
-function Transformations() {
-  const items = [
-    { img: t1, tag: "Loiro Premium", title: "Luminosidade sob medida" },
-    { img: t2, tag: "Mega Hair", title: "Comprimento e movimento" },
-    { img: t3, tag: "Morena Iluminada", title: "Dimensão e elegância" },
-    { img: blondeDetail, tag: "Correção de Cor", title: "Resgate técnico" },
-  ];
-  return (
-    <section id="transformacoes" className="relative py-32 md:py-44 px-6 md:px-10">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid md:grid-cols-2 gap-12 items-end mb-20">
-          <Reveal>
-            <div>
-              <div className="text-[10px] tracking-luxe uppercase text-gold">Transformações</div>
-              <h2 className="mt-6 font-display text-4xl md:text-6xl leading-[1.05]">
-                Resultados que <br />
-                <span className="italic gradient-gold-text">elevam autoestima.</span>
-              </h2>
-            </div>
-          </Reveal>
-          <Reveal delay={100}>
-            <p className="text-muted-foreground max-w-md md:ml-auto">
-              Cada transformação é um projeto exclusivo — pensado para realçar identidade, traços e estilo
-              de mulheres que buscam excelência.
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {items.map((it, i) => (
-            <Reveal key={i} delay={i * 80}>
-              <div className="group relative aspect-[3/4] overflow-hidden bg-card">
-                <img
-                  src={it.img}
-                  alt={it.title}
-                  className="w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <div className="text-[10px] tracking-luxe uppercase text-gold">{it.tag}</div>
-                  <div className="mt-2 font-display text-xl md:text-2xl text-foreground">{it.title}</div>
-                  <div className="mt-3 hairline w-8 group-hover:w-20 transition-all duration-700" />
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={200}>
-          <div className="mt-16 text-center">
-            <a
-              href={WHATS}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-3 px-9 py-4 border border-gold/40 text-gold text-xs tracking-luxe uppercase hover:bg-gold hover:text-primary-foreground transition-all duration-500"
-            >
-              Quero minha transformação <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── Testimonials ───────── */
-function Testimonials() {
-  const items = [
-    { name: "Mariana A.", text: "Nunca mais consegui confiar meu cabelo em outra pessoa. A Karen entrega um nível de loiro que eu nunca tinha visto." },
-    { name: "Letícia R.", text: "Atendimento impecável, ambiente sofisticado e um resultado que me fez sentir outra mulher. Vale cada minuto." },
-    { name: "Camila V.", text: "Profissional excepcional. Cuidado, técnica e bom gosto em cada detalhe. Sou cliente fiel há anos." },
-  ];
-  return (
-    <section id="depoimentos" className="relative py-32 md:py-44 px-6 md:px-10 bg-card/40">
-      <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <div className="text-center">
-            <div className="text-[10px] tracking-luxe uppercase text-gold">Depoimentos</div>
-            <h2 className="mt-6 font-display text-4xl md:text-6xl leading-[1.05]">
-              Confiança que se traduz em <span className="italic gradient-gold-text">fidelidade.</span>
-            </h2>
-            <div className="mt-6 inline-flex items-center gap-2 text-sm">
-              <div className="flex items-center gap-1 text-gold">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
-              </div>
-              <span className="text-muted-foreground">5.0 no Google</span>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="mt-16 grid md:grid-cols-3 gap-6">
-          {items.map((t, i) => (
-            <Reveal key={i} delay={i * 100}>
-              <div className="relative h-full glass p-8 md:p-10">
-                <div className="font-display text-6xl gradient-gold-text leading-none">"</div>
-                <p className="mt-4 text-foreground/90 leading-relaxed text-[15px] italic">{t.text}</p>
-                <div className="mt-8 flex items-center gap-3 pt-6 border-t border-border">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-deep flex items-center justify-center text-primary-foreground font-medium">
-                    {t.name.charAt(0)}
-                  </div>
-                  <div>
-                    <div className="text-sm text-foreground">{t.name}</div>
-                    <div className="flex items-center gap-0.5 text-gold mt-0.5">
-                      {[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3 fill-current" />)}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ───────── Studio ───────── */
 function Studio() {
   return (
@@ -537,27 +421,33 @@ function Studio() {
             </p>
           </Reveal>
           <Reveal delay={300}>
-            <div className="mt-10 flex items-center gap-3 text-sm text-muted-foreground">
-              <MapPin className="w-4 h-4 text-gold" />
-              Studio 21 — Itanhaém / SP
+            <div className="mt-10 space-y-3 text-sm text-muted-foreground">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" />
+                <span>
+                  Studio 21 — Av. Rui Barbosa, 780, Centro, Itanhaém — SP
+                </span>
+              </div>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-gold hover:text-gold-soft transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" /> Agendar pelo WhatsApp
+              </a>
             </div>
           </Reveal>
         </div>
 
         <Reveal delay={150} className="lg:col-span-6 order-1 lg:order-2">
-          <div className="relative grid grid-cols-5 grid-rows-5 gap-3 h-[480px] md:h-[600px]">
-            <div className="col-span-3 row-span-5 relative overflow-hidden">
-              <img src={studio21} alt="Studio 21" className="w-full h-full object-cover" />
-            </div>
-            <div className="col-span-2 row-span-3 relative overflow-hidden">
-              <img src={studioDetail} alt="Detalhe do ambiente" className="w-full h-full object-cover" />
-            </div>
-            <div className="col-span-2 row-span-2 relative overflow-hidden glass-gold flex items-center justify-center text-center p-6">
-              <div>
-                <div className="font-display text-3xl gradient-gold-text">21</div>
-                <div className="mt-2 text-[10px] tracking-luxe uppercase text-muted-foreground">Espaço Premium</div>
-              </div>
-            </div>
+          <div className="relative aspect-[4/3] md:aspect-[3/2] overflow-hidden">
+            <img
+              src={studioAbout}
+              alt="Studio 21 — salão em Itanhaém"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent pointer-events-none" />
           </div>
         </Reveal>
       </div>
@@ -586,25 +476,17 @@ function FinalCTA() {
         </Reveal>
         <Reveal delay={200}>
           <p className="mt-8 text-muted-foreground max-w-xl mx-auto">
-            Agende sua avaliação personalizada e descubra o potencial da sua melhor versão.
+            Agende seu horário e descubra o potencial da sua melhor versão.
           </p>
         </Reveal>
         <Reveal delay={300}>
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={WHATS}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-3 px-9 py-4 bg-gold text-primary-foreground text-xs tracking-luxe uppercase shadow-gold hover:shadow-[0_30px_80px_-20px_oklch(0.78_0.12_82/0.6)] transition-all duration-500"
-            >
-              <MessageCircle className="w-4 h-4" /> Agendar pelo WhatsApp
-            </a>
-            <a
-              href="#transformacoes"
-              className="inline-flex items-center gap-3 px-9 py-4 border border-border text-xs tracking-luxe uppercase hover:border-gold hover:text-gold transition-all duration-500"
-            >
+            <CTAButton href={whatsappLink()} showWhatsApp showArrow>
+              Agende Seu Horário
+            </CTAButton>
+            <CTAButton href="#transformacoes" variant="outline" external={false}>
               Ver Transformações
-            </a>
+            </CTAButton>
           </div>
         </Reveal>
       </div>
@@ -618,7 +500,10 @@ function Footer() {
     <footer className="relative border-t border-border px-6 md:px-10 py-16">
       <div className="mx-auto max-w-7xl grid md:grid-cols-4 gap-12">
         <div className="md:col-span-2">
-          <div className="font-display text-4xl gradient-gold-text">Karen Baralle</div>
+          <div className="flex items-center gap-4">
+            <BrandLogo className="h-14 w-14" />
+            <div className="font-display text-4xl gradient-gold-text">Karen Baralle</div>
+          </div>
           <div className="mt-3 text-xs tracking-luxe uppercase text-muted-foreground">
             Especialista em Loiros Premium
           </div>
@@ -631,9 +516,25 @@ function Footer() {
         <div>
           <div className="text-[10px] tracking-luxe uppercase text-gold">Contato</div>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-            <li className="flex items-start gap-2"><MapPin className="w-4 h-4 mt-0.5 text-gold/70" /> Studio 21 — Itanhaém / SP</li>
-            <li><a href={WHATS} target="_blank" rel="noreferrer" className="hover:text-gold flex items-center gap-2"><MessageCircle className="w-4 h-4 text-gold/70" /> WhatsApp</a></li>
-            <li><a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-gold flex items-center gap-2"><Instagram className="w-4 h-4 text-gold/70" /> @karenbaralle</a></li>
+            <li className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 mt-0.5 text-gold/70 shrink-0" />
+              Studio 21 — Av. Rui Barbosa, 780, Itanhaém
+            </li>
+            <li>
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="hover:text-gold flex items-center gap-2">
+                <MessageCircle className="w-4 h-4 text-gold/70" /> (13) 99626-9292
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://instagram.com/karenbaralle"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-gold flex items-center gap-2"
+              >
+                <AtSign className="w-4 h-4 text-gold/70" /> @karenbaralle
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -651,12 +552,12 @@ function Footer() {
       <div className="mx-auto max-w-7xl mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
         <div>© 2026 Karen Baralle. Todos os direitos reservados.</div>
         <a
-          href="https://wa.me/5513996058089?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Karen%20Baralle%20e%20tenho%20interesse%20em%20desenvolver%20uma%20solu%C3%A7%C3%A3o%20digital."
+          href="https://api.whatsapp.com/send/?phone=5513996058089&text=Ol%C3%A1%21+Vi+o+site+da+Karen+Baralle+e+tenho+interesse+em+desenvolver+uma+solu%C3%A7%C3%A3o+digital.&type=phone_number&app_absent=0"
           target="_blank"
           rel="noreferrer"
           className="tracking-luxe uppercase text-[10px] hover:text-gold transition-colors"
         >
-          Vi o site da Karen Baralle...
+          Desenvolvido por Raise One Soluções
         </a>
       </div>
     </footer>
