@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+import { GoogleAdsScripts } from "@/components/GoogleAdsScripts";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -100,6 +101,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
+        <GoogleAdsScripts />
       </head>
       <body>
         {children}

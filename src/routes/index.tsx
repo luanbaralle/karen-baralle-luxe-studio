@@ -21,6 +21,7 @@ import { ReviewsTicker } from "@/components/landing/ReviewsTicker";
 import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
 import { CTAButton } from "@/components/landing/CTAButton";
 import { whatsappLink, whatsappServiceLink } from "@/lib/whatsapp";
+import { onWhatsAppCtaClick } from "@/lib/whatsapp-cta";
 
 import karenPortrait from "@/assets/Karen Baralle.png";
 import studioAbout from "@/assets/about.jpg";
@@ -332,6 +333,7 @@ function Specialties() {
                     href={whatsappServiceLink(title)}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={onWhatsAppCtaClick}
                     className="mt-6 inline-flex text-[10px] tracking-luxe uppercase text-gold hover:text-gold-soft transition-colors"
                   >
                     Agendar este serviço →
@@ -431,6 +433,7 @@ function Studio() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noreferrer"
+                onClick={onWhatsAppCtaClick}
                 className="inline-flex items-center gap-2 text-gold hover:text-gold-soft transition-colors"
               >
                 <MessageCircle className="w-4 h-4" /> Agendar pelo WhatsApp
@@ -520,7 +523,13 @@ function Footer() {
               Studio 21 — Av. Rui Barbosa, 780, Itanhaém
             </li>
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="hover:text-gold flex items-center gap-2">
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
+                onClick={onWhatsAppCtaClick}
+                className="hover:text-gold flex items-center gap-2"
+              >
                 <MessageCircle className="w-4 h-4 text-gold/70" /> (13) 99626-9292
               </a>
             </li>

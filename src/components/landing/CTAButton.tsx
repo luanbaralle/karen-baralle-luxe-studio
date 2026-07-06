@@ -1,5 +1,6 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { isWhatsAppHref, onWhatsAppCtaClick } from "@/lib/whatsapp-cta";
 
 type CTAButtonProps = {
   href: string;
@@ -37,7 +38,12 @@ export function CTAButton({
     : {};
 
   return (
-    <a href={href} className={cn(base, variants[variant], className)} {...externalProps}>
+    <a
+      href={href}
+      className={cn(base, variants[variant], className)}
+      onClick={isWhatsAppHref(href) ? onWhatsAppCtaClick : undefined}
+      {...externalProps}
+    >
       {showWhatsApp && <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2} />}
       <span>{children}</span>
       {showArrow && (
