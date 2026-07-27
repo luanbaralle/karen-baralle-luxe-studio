@@ -534,12 +534,12 @@ function Footer() {
             </li>
             <li>
               <a
-                href="https://instagram.com/karenbaralle"
+                href="https://instagram.com/concept__kb"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-gold flex items-center gap-2"
               >
-                <AtSign className="w-4 h-4 text-gold/70" /> @karenbaralle
+                <AtSign className="w-4 h-4 text-gold/70" /> @concept__kb
               </a>
             </li>
           </ul>
