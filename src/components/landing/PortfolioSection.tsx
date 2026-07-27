@@ -58,7 +58,7 @@ export function PortfolioSection() {
 
               Trabalhos reais em loiros, mechas, cortes e alisamentos — o mesmo padrão de excelência
 
-              que consolidou o KB Beauty Lounge, agora no Studio 21.
+              que consolidou o KB Beauty Lounge, agora no KB Concept.
 
             </p>
 

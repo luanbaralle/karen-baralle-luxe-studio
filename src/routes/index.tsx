@@ -24,7 +24,7 @@ import { whatsappLink, whatsappServiceLink } from "@/lib/whatsapp";
 import { onWhatsAppCtaClick } from "@/lib/whatsapp-cta";
 
 import karenPortrait from "@/assets/Karen Baralle.png";
-import studioAbout from "@/assets/about.jpg";
+import studioAbout from "@/assets/kb-concept.png";
 import blondeDetail from "@/assets/blonde-detail.jpg";
 import experience from "@/assets/experience.jpg";
 
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Karen Baralle — Especialista em Loiros Premium em Itanhaém" },
-      { name: "description", content: "Loiros sofisticados, mega hair e transformações capilares por Karen Baralle. Atendimento exclusivo no Studio 21, Itanhaém/SP." },
+      { name: "description", content: "Loiros sofisticados, mega hair e transformações capilares por Karen Baralle. Atendimento exclusivo no KB Concept, Itanhaém/SP." },
     ],
   }),
 });
@@ -170,7 +170,7 @@ function Hero() {
             </CTAButton>
           </div>
           <p className="text-[11px] text-foreground/70 md:text-muted-foreground">
-            Resposta rápida pelo WhatsApp · Studio 21, Itanhaém
+            Resposta rápida pelo WhatsApp · KB Concept, Itanhaém
           </p>
         </div>
 
@@ -258,8 +258,8 @@ function About() {
             <div className="mt-8 space-y-6 text-muted-foreground leading-relaxed text-[15px] md:text-base max-w-xl">
               <p>
                 Após anos à frente do <span className="text-foreground">KB Beauty Lounge</span>, Karen Baralle
-                inicia uma nova fase atendendo exclusivamente no{" "}
-                <span className="text-foreground">Studio 21</span> — Av. Rui Barbosa, 780, Centro, Itanhaém.
+                inicia uma nova fase no{" "}
+                <span className="text-foreground">KB Concept</span> — R. Telmo Diz, 35, Vila São Paulo, Itanhaém.
               </p>
               <p>
                 Reconhecida por sua excelência em loiros sofisticados, mega hair e transformações capilares,
@@ -412,13 +412,13 @@ function Studio() {
           </Reveal>
           <Reveal delay={100}>
             <h2 className="mt-6 font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05]">
-              Agora atendendo exclusivamente no <span className="italic gradient-gold-text">Studio 21.</span>
+              Um novo começo no <span className="italic gradient-gold-text">KB Concept.</span>
             </h2>
           </Reveal>
           <Reveal delay={200}>
             <p className="mt-8 text-muted-foreground leading-relaxed max-w-lg">
-              Karen Baralle atende em um dos espaços de beleza mais sofisticados de Itanhaém,
-              proporcionando uma experiência ainda mais exclusiva, confortável e premium para suas clientes.
+              Em um novo espaço pensado para receber com ainda mais carinho e exclusividade —
+              atendimento reservado e ambiente aconchegante para suas clientes.
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -426,7 +426,7 @@ function Studio() {
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" />
                 <span>
-                  Studio 21 — Av. Rui Barbosa, 780, Centro, Itanhaém — SP
+                  KB Concept — R. Telmo Diz, 35, Vila São Paulo, Itanhaém — SP
                 </span>
               </div>
               <a
@@ -443,13 +443,12 @@ function Studio() {
         </div>
 
         <Reveal delay={150} className="lg:col-span-6 order-1 lg:order-2">
-          <div className="relative aspect-[4/3] md:aspect-[3/2] overflow-hidden">
+          <div className="relative aspect-[4/3] md:aspect-[3/2] overflow-hidden bg-black flex items-center justify-center">
             <img
               src={studioAbout}
-              alt="Studio 21 — salão em Itanhaém"
-              className="w-full h-full object-cover"
+              alt="KB Concept — Hair Stylist"
+              className="w-full h-full object-contain p-6 md:p-10"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent pointer-events-none" />
           </div>
         </Reveal>
       </div>
@@ -510,7 +509,7 @@ function Footer() {
             Especialista em Loiros Premium
           </div>
           <p className="mt-6 text-sm text-muted-foreground max-w-sm leading-relaxed">
-            Atendimento exclusivo no Studio 21 em Itanhaém. Mais de 25 anos transformando
+            Atendimento exclusivo no KB Concept em Itanhaém. Mais de 25 anos transformando
             mulheres através do poder de um cabelo bem feito.
           </p>
         </div>
@@ -520,7 +519,7 @@ function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li className="flex items-start gap-2">
               <MapPin className="w-4 h-4 mt-0.5 text-gold/70 shrink-0" />
-              Studio 21 — Av. Rui Barbosa, 780, Itanhaém
+              KB Concept — R. Telmo Diz, 35, Vila São Paulo, Itanhaém
             </li>
             <li>
               <a

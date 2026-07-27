@@ -74,10 +74,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Karen Baralle — Especialista em Loiros Premium | Itanhaém" },
-      { name: "description", content: "Atendimento exclusivo de Karen Baralle no Studio 21 em Itanhaém. Especialista em loiros premium, mega hair e transformações capilares com 25 anos de experiência." },
+      { name: "description", content: "Atendimento exclusivo de Karen Baralle no KB Concept em Itanhaém. Especialista em loiros premium, mega hair e transformações capilares com 25 anos de experiência." },
       { name: "author", content: "Karen Baralle" },
       { property: "og:title", content: "Karen Baralle — Especialista em Loiros Premium" },
-      { property: "og:description", content: "Transformações capilares premium em Itanhaém. Atendimento exclusivo no Studio 21." },
+      { property: "og:description", content: "Transformações capilares premium em Itanhaém. Atendimento exclusivo no KB Concept." },
       { property: "og:type", content: "website" },
     ],
     links: [

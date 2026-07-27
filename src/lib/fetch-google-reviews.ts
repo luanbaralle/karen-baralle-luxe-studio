@@ -24,7 +24,7 @@ async function findPlaceId(apiKey: string): Promise<string | null> {
       "X-Goog-FieldMask": "places.id",
     },
     body: JSON.stringify({
-      textQuery: "KB Premium Hair Studio 21 Itanhaém SP",
+      textQuery: "KB Concept Karen Baralle Itanhaém SP",
       languageCode: "pt-BR",
       regionCode: "BR",
     }),

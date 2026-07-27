@@ -63,5 +63,5 @@ export const REVIEWS_SUMMARY = {
   rating: 5,
   total: 56,
   locationUrl:
-    "https://www.google.com/maps/place/KB+Premium+Hair/@-24.1801128,-46.7813534,17z",
+    "https://www.google.com/maps/search/?api=1&query=R.+Telmo+Diz,+35,+Vila+São+Paulo,+Itanhaém+-+SP",
 };
