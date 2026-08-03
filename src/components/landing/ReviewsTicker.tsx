@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { Reveal } from "@/components/landing/Reveal";
+import { InfiniteMarquee } from "@/components/landing/InfiniteMarquee";
 import { FALLBACK_REVIEWS, REVIEWS_SUMMARY, type ClientReview } from "@/data/reviews-fallback";
 
 function ReviewCard({ review }: { review: ClientReview }) {
@@ -44,7 +45,7 @@ export function ReviewsTicker() {
       .catch(() => undefined);
   }, []);
 
-  const track = [...reviews, ...reviews];
+  const track = reviews;
 
   return (
     <section id="depoimentos" className="relative py-32 md:py-40 overflow-hidden bg-card/40">
@@ -76,13 +77,11 @@ export function ReviewsTicker() {
         </div>
       </Reveal>
 
-      <div className="reviews-marquee relative">
-        <div className="flex w-max reviews-marquee-track">
-          {track.map((review, i) => (
-            <ReviewCard key={`${review.author}-${i}`} review={review} />
-          ))}
-        </div>
-      </div>
+      <InfiniteMarquee speed={36} pauseOnHover trackClassName="items-stretch">
+        {track.map((review, i) => (
+          <ReviewCard key={`${review.author}-${i}`} review={review} />
+        ))}
+      </InfiniteMarquee>
     </section>
   );
 }

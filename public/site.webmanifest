@@ -1,0 +1,14 @@
+{
+  "name": "KB Concept",
+  "short_name": "KB Concept",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#050505",
+  "background_color": "#050505",
+  "display": "standalone"
+}

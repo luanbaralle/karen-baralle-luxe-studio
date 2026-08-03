@@ -15,7 +15,7 @@ export function BrandLogo({ className = "", variant = "default" }: BrandLogoProp
   return (
     <img
       src={logoIcon}
-      alt="Karen Baralle"
+      alt="KB Concept"
       width={120}
       height={120}
       className={cn("object-contain", sizes[variant], className)}

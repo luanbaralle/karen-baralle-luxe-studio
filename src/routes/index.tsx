@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import {
   Sparkles,
   Scissors,
@@ -18,6 +18,7 @@ import { BrandLogo } from "@/components/landing/BrandLogo";
 import { PortfolioSection } from "@/components/landing/PortfolioSection";
 import { ReviewsTicker } from "@/components/landing/ReviewsTicker";
 import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
+import { InfiniteMarquee } from "@/components/landing/InfiniteMarquee";
 import { CTAButton } from "@/components/landing/CTAButton";
 import { whatsappLink, whatsappServiceLink } from "@/lib/whatsapp";
 import { onWhatsAppCtaClick } from "@/lib/whatsapp-cta";
@@ -29,8 +30,8 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Karen Baralle — Loiros Premium & Mega Hair | KB Concept, Itanhaém" },
-      { name: "description", content: "25 anos de excelência em loiros sofisticados e mega hair. Karen Baralle no KB Concept — atendimento exclusivo, técnico e personalizado em Itanhaém/SP." },
+      { title: "KB Concept — Loiros Premium & Mega Hair | Itanhaém" },
+      { name: "description", content: "Salão exclusivo em Itanhaém com 25 anos de excelência em loiros sofisticados e mega hair. Atendimento técnico e personalizado com Karen Baralle." },
     ],
   }),
 });
@@ -81,7 +82,7 @@ function Header() {
           <BrandLogo variant="mark" className="group-hover:opacity-90 transition-opacity" />
           <span className="h-3 sm:h-4 w-px bg-border" />
           <span className="text-[9px] sm:text-[10px] tracking-luxe uppercase text-muted-foreground group-hover:text-gold transition-colors">
-            Karen Baralle
+            KB Concept
           </span>
         </a>
 
@@ -138,7 +139,7 @@ function Hero() {
       <div className="absolute inset-0 gradient-radial opacity-40 pointer-events-none" aria-hidden />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_20%_50%,oklch(0.78_0.12_82/0.06),transparent_70%)] pointer-events-none" aria-hidden />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10 pt-28 pb-16 sm:pt-32 sm:pb-20 w-full">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10 pt-28 pb-20 sm:pt-32 sm:pb-24 w-full">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Portrait */}
           <div className="lg:col-span-5 animate-fade-up">
@@ -146,7 +147,7 @@ function Hero() {
               <div className="relative aspect-[4/5] overflow-hidden">
                 <img
                   src={karenPortrait}
-                  alt="Karen Baralle — Especialista em loiros premium"
+                  alt="Karen Baralle — fundadora do KB Concept, especialista em loiros premium"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
@@ -190,7 +191,7 @@ function Hero() {
         </div>
 
         {/* Indicators */}
-        <div className="animate-fade-up delay-500 mt-16 md:mt-20 grid w-full max-w-4xl grid-cols-3 gap-2 sm:gap-4 md:gap-12 mx-auto border-t border-border/60 pt-12 md:pt-16">
+        <div className="animate-fade-up delay-500 mt-16 md:mt-20 grid w-full max-w-4xl grid-cols-3 gap-4 sm:gap-6 md:gap-12 mx-auto border-t border-border/60 pt-10 md:pt-14">
           {[
             { value: "25 anos", lines: ["de experiência", "técnica"] },
             { value: "+500", lines: ["transformações", "realizadas"] },
@@ -198,12 +199,12 @@ function Hero() {
           ].map((stat) => (
             <div
               key={stat.value}
-              className="min-w-0 flex flex-col items-center justify-center text-center px-1 py-2 md:px-0 md:py-0"
+              className="min-w-0 flex flex-col items-center justify-start text-center px-1"
             >
-              <div className="font-display text-lg sm:text-2xl md:text-4xl gradient-gold-text leading-none">
+              <div className="font-display text-xl sm:text-2xl md:text-4xl gradient-gold-text leading-none whitespace-nowrap">
                 {stat.value}
               </div>
-              <div className="mt-2 w-full space-y-0.5 text-[8px] sm:text-[10px] md:text-xs uppercase text-muted-foreground leading-tight md:tracking-luxe">
+              <div className="mt-2.5 min-h-[2.5rem] sm:min-h-[2.75rem] w-full space-y-0.5 text-[9px] sm:text-[10px] md:text-xs uppercase text-muted-foreground leading-snug md:tracking-luxe">
                 {stat.lines.map((line) => (
                   <span key={line} className="block">
                     {line}
@@ -214,11 +215,6 @@ function Hero() {
           ))}
         </div>
       </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 animate-fade-in delay-700">
-        <span className="text-[10px] tracking-luxe uppercase text-muted-foreground">Role</span>
-        <div className="w-px h-12 bg-gradient-to-b from-gold to-transparent" />
-      </div>
     </section>
   );
 }
@@ -227,15 +223,22 @@ function Hero() {
 function Marquee() {
   const items = ["Loiros Premium", "Mega Hair", "Morena Iluminada", "Correção de Cor", "Cortes Sofisticados", "Alisamentos"];
   return (
-    <div className="relative border-y border-border overflow-hidden bg-background/50">
-      <div className="flex w-max gap-6 md:gap-16 py-5 md:py-6 whitespace-nowrap services-marquee-track">
-        {[...items, ...items].map((t, i) => (
-          <span key={i} className="flex-shrink-0 font-display text-xl md:text-2xl text-muted-foreground/60 italic">
-            {t} <span className="text-gold mx-4 md:mx-8">✦</span>
+    <InfiniteMarquee
+      speed={48}
+      className="relative border-y border-border bg-background/50"
+      trackClassName="py-4 md:py-5 whitespace-nowrap"
+    >
+      {items.map((t) => (
+        <Fragment key={t}>
+          <span className="shrink-0 font-display text-base md:text-lg text-muted-foreground/60 italic">
+            {t}
           </span>
-        ))}
-      </div>
-    </div>
+          <span className="shrink-0 px-6 md:px-10 text-gold/70 text-[10px] md:text-xs select-none">
+            ✦
+          </span>
+        </Fragment>
+      ))}
+    </InfiniteMarquee>
   );
 }
 
@@ -244,58 +247,62 @@ function About() {
   return (
     <section id="sobre" className="relative py-32 md:py-44 px-6 md:px-10 bg-card/30">
       <div className="absolute inset-0 gradient-radial opacity-20 pointer-events-none" />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="max-w-3xl mx-auto text-center md:text-left md:max-w-none md:mx-0">
+      <div className="relative mx-auto max-w-7xl grid lg:grid-cols-12 gap-14 lg:gap-10 xl:gap-16 items-center">
+        <Reveal delay={150} className="lg:col-span-5">
+          <div className="w-full max-w-[360px] sm:max-w-[400px] mx-auto lg:mx-0 lg:ml-auto">
+            <div className="relative overflow-visible">
+              <div className="relative aspect-[5/4] flex items-center justify-center overflow-visible">
+                <div className="relative h-full aspect-square overflow-visible">
+                  <img
+                    src={studioAbout}
+                    alt="KB Concept — Hair Stylist"
+                    className="w-full h-full object-contain object-center mix-blend-lighten scale-[1.08] sm:scale-110 origin-center"
+                  />
+                  <div className="absolute -top-6 -left-6 sm:-top-7 sm:-left-7 w-16 h-16 md:w-20 md:h-20 border-l border-t border-gold/40 pointer-events-none" />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-7 border-t border-border/60 space-y-5 text-sm text-muted-foreground">
+              <div className="flex items-start gap-3 leading-relaxed">
+                <MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" />
+                <span>
+                  KB Concept — R. Telmo Diz, 35, Vila São Paulo, Itanhaém — SP
+                </span>
+              </div>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
+                onClick={onWhatsAppCtaClick}
+                className="inline-flex items-center gap-2 text-gold hover:text-gold-soft transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" /> Agendar pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="lg:col-span-7 lg:pl-2 xl:pl-6 flex flex-col justify-center">
           <Reveal>
-            <div className="text-[10px] tracking-luxe uppercase text-gold md:flex md:items-center md:gap-3">
-              <span className="hidden md:block w-8 h-px bg-gold" />
+            <div className="flex items-center gap-3 text-[10px] tracking-luxe uppercase text-gold">
+              <span className="w-8 h-px bg-gold" />
               Endereço Exclusivo
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <h2 className="mt-6 font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05]">
+            <h2 className="mt-5 md:mt-6 font-display text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl leading-[1.08] max-w-xl">
               Um novo começo no{" "}
               <span className="italic gradient-gold-text">KB Concept.</span>
             </h2>
           </Reveal>
           <Reveal delay={200}>
-            <p className="mt-8 text-muted-foreground leading-relaxed text-[15px] md:text-base max-w-lg mx-auto md:mx-0">
+            <p className="mt-6 md:mt-8 text-muted-foreground leading-relaxed text-[15px] md:text-base max-w-md lg:max-w-lg">
               Em um novo espaço pensado para receber com ainda mais carinho e exclusividade —
               atendimento reservado e ambiente aconchegante para suas clientes.
             </p>
           </Reveal>
         </div>
-
-        <Reveal delay={300}>
-          <div className="mt-16 grid md:grid-cols-2 gap-px bg-border max-w-4xl mx-auto">
-            <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px] overflow-hidden bg-black flex items-center justify-center">
-              <img
-                src={studioAbout}
-                alt="KB Concept — Hair Stylist"
-                className="w-full h-full object-contain p-8 md:p-12"
-              />
-            </div>
-            <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px] overflow-hidden bg-background flex flex-col justify-center p-8 md:p-10">
-              <div className="space-y-3 text-sm text-muted-foreground">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" />
-                  <span>
-                    KB Concept — R. Telmo Diz, 35, Vila São Paulo, Itanhaém — SP
-                  </span>
-                </div>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={onWhatsAppCtaClick}
-                  className="inline-flex items-center gap-2 text-gold hover:text-gold-soft transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" /> Agendar pelo WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
@@ -401,14 +408,14 @@ function Footer() {
         <div className="md:col-span-2">
           <div className="flex items-center gap-4">
             <BrandLogo className="h-14 w-14" />
-            <div className="font-display text-4xl gradient-gold-text">Karen Baralle</div>
+            <div className="font-display text-4xl gradient-gold-text">KB Concept</div>
           </div>
           <div className="mt-3 text-xs tracking-luxe uppercase text-muted-foreground">
-            Especialista em Loiros Premium
+            Salão Premium · Itanhaém
           </div>
           <p className="mt-6 text-sm text-muted-foreground max-w-sm leading-relaxed">
-            Atendimento exclusivo no KB Concept em Itanhaém. Mais de 25 anos transformando
-            mulheres através do poder de um cabelo bem feito.
+            Mais de 25 anos transformando mulheres através do poder de um cabelo bem feito.
+            Karen Baralle lidera o KB Concept com atendimento exclusivo e técnica refinada.
           </p>
         </div>
 
@@ -455,7 +462,7 @@ function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-        <div>© 2026 Karen Baralle. Todos os direitos reservados.</div>
+        <div>© 2026 KB Concept. Todos os direitos reservados.</div>
         <a
           href="https://api.whatsapp.com/send/?phone=5513996058089&text=Ol%C3%A1%21+Vi+o+site+da+Karen+Baralle+e+tenho+interesse+em+desenvolver+uma+solu%C3%A7%C3%A3o+digital.&type=phone_number&app_absent=0"
           target="_blank"
