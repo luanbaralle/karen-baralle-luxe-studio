@@ -2,7 +2,7 @@
 export const WHATSAPP_NUMBER = "5513996269292";
 
 const DEFAULT_MESSAGE =
-  "Olá Karen! Vi seu site e gostaria de agendar um horário com você no KB Concept em Itanhaém.";
+  "Olá Karen! Vi o site do KB Concept (salaokbconcept.com) e gostaria de agendar um horário em Itanhaém.";
 
 export function whatsappLink(message = DEFAULT_MESSAGE): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

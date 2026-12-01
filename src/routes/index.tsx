@@ -30,8 +30,12 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "KB Concept — Loiros Premium & Mega Hair | Itanhaém" },
-      { name: "description", content: "Salão exclusivo em Itanhaém com 25 anos de excelência em loiros sofisticados e mega hair. Atendimento técnico e personalizado com Karen Baralle." },
+      { title: "Salão de Beleza em Itanhaém | KB Concept — Mega Hair, Loiros e Coloração" },
+      {
+        name: "description",
+        content:
+          "Salão em Itanhaém: mega hair, loiros premium, coloração, cortes e alisamento. Mais de 25 anos de excelência com Karen Baralle. Agende pelo WhatsApp — atendimento com horário marcado no KB Concept.",
+      },
     ],
   }),
 });
@@ -164,28 +168,37 @@ function Hero() {
 
           {/* Content */}
           <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="animate-fade-up inline-flex items-center gap-2 glass-gold px-4 py-2 rounded-full text-[10px] md:text-xs tracking-luxe uppercase text-gold mb-6 md:mb-8">
+              Salão em Itanhaém · horário marcado
+            </div>
+
             <h1 className="animate-fade-up delay-100 leading-[1.05]">
               <span className="block font-sans font-light text-[1.9rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] text-foreground tracking-tight">
                 Sua especialista em
               </span>
-              <span className="block mt-2 font-display italic text-[2.2rem] sm:text-5xl md:text-6xl lg:text-[4.5rem] gradient-gold-text drop-shadow-[0_0_48px_oklch(0.78_0.12_82/0.35)]">
-                loiros premium e mega hair.
+              <span className="block mt-2 font-display italic text-[2rem] sm:text-[2.75rem] md:text-6xl lg:text-[4.25rem] gradient-gold-text drop-shadow-[0_0_48px_oklch(0.78_0.12_82/0.35)]">
+                loiros, mega hair e coloração.
               </span>
             </h1>
 
             <p className="animate-fade-up delay-200 mt-7 max-w-xl mx-auto lg:mx-0 text-[15px] md:text-lg text-muted-foreground leading-relaxed">
-              Após mais de 25 anos transformando cabelos, Karen Baralle inicia uma nova fase no{" "}
-              <span className="text-foreground">KB Concept</span> oferecendo atendimento exclusivo,
-              técnico e totalmente personalizado em Itanhaém.
+              Após mais de 25 anos transformando cabelos, Karen Baralle concentra no{" "}
+              <span className="text-foreground">KB Concept</span> um salão exclusivo em Itanhaém —
+              cortes, alisamentos, mechas e atendimento técnico personalizado.
             </p>
 
-            <div className="animate-fade-up delay-300 mt-10 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4">
-              <CTAButton href={whatsappLink()} showWhatsApp showArrow>
-                Agende Seu Horário
-              </CTAButton>
-              <CTAButton href="#transformacoes" variant="outline" external={false}>
-                Ver Trabalhos
-              </CTAButton>
+            <div className="animate-fade-up delay-300 mt-10 flex flex-col items-center lg:items-start gap-4">
+              <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4 w-full sm:w-auto">
+                <CTAButton href={whatsappLink()} showWhatsApp showArrow>
+                  Agende Seu Horário
+                </CTAButton>
+                <CTAButton href="#transformacoes" variant="outline" external={false}>
+                  Ver Trabalhos
+                </CTAButton>
+              </div>
+              <p className="text-[11px] md:text-xs text-muted-foreground text-center lg:text-left">
+                Resposta rápida pelo WhatsApp · R. Telmo Diz, 35 — Vila São Paulo, Itanhaém
+              </p>
             </div>
           </div>
         </div>
@@ -221,7 +234,15 @@ function Hero() {
 
 /* ───────── Marquee ───────── */
 function Marquee() {
-  const items = ["Loiros Premium", "Mega Hair", "Morena Iluminada", "Correção de Cor", "Cortes Sofisticados", "Alisamentos"];
+  const items = [
+    "Loiros Premium",
+    "Mega Hair",
+    "Coloração",
+    "Morena Iluminada",
+    "Correção de Cor",
+    "Cortes Sofisticados",
+    "Alisamentos",
+  ];
   return (
     <InfiniteMarquee
       speed={48}
@@ -386,13 +407,18 @@ function FinalCTA() {
           </p>
         </Reveal>
         <Reveal delay={300}>
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <CTAButton href={whatsappLink()} showWhatsApp showArrow>
-              Agende Seu Horário
-            </CTAButton>
-            <CTAButton href="#transformacoes" variant="outline" external={false}>
-              Ver Trabalhos
-            </CTAButton>
+          <div className="mt-12 flex flex-col items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <CTAButton href={whatsappLink()} showWhatsApp showArrow>
+                Agende Seu Horário
+              </CTAButton>
+              <CTAButton href="#transformacoes" variant="outline" external={false}>
+                Ver Trabalhos
+              </CTAButton>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Horário marcado · WhatsApp (13) 99626-9292
+            </p>
           </div>
         </Reveal>
       </div>
