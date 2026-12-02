@@ -73,18 +73,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Salão de Beleza em Itanhaém | KB Concept — Mega Hair, Loiros e Coloração" },
+      { title: "Salão de Beleza em Itanhaém | KB Concept — Cabelo e Manicure" },
       {
         name: "description",
         content:
-          "Salão em Itanhaém: mega hair, loiros premium, coloração, cortes e alisamento. Mais de 25 anos de excelência com Karen Baralle. Agende pelo WhatsApp no KB Concept.",
+          "Salão em Itanhaém: mega hair, loiros, coloração, cortes, alisamento e manicure. Mais de 25 anos de excelência com Karen Baralle. Agende pelo WhatsApp no KB Concept.",
       },
       { name: "author", content: "KB Concept" },
       { property: "og:title", content: "KB Concept — Salão em Itanhaém" },
       {
         property: "og:description",
         content:
-          "Mega hair, loiros, coloração e cortes com atendimento exclusivo e horário marcado.",
+          "Mega hair, loiros, manicure e mais — atendimento exclusivo e horário marcado em Itanhaém.",
       },
       { property: "og:type", content: "website" },
     ],

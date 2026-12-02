@@ -10,6 +10,7 @@ import {
   AtSign,
   MessageCircle,
   MapPin,
+  Hand,
   Menu,
   X,
 } from "lucide-react";
@@ -30,11 +31,11 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Salão de Beleza em Itanhaém | KB Concept — Mega Hair, Loiros e Coloração" },
+      { title: "Salão de Beleza em Itanhaém | KB Concept — Cabelo e Manicure" },
       {
         name: "description",
         content:
-          "Salão em Itanhaém: mega hair, loiros premium, coloração, cortes e alisamento. Mais de 25 anos de excelência com Karen Baralle. Agende pelo WhatsApp — atendimento com horário marcado no KB Concept.",
+          "Salão em Itanhaém: mega hair, loiros, coloração, cortes, alisamento e manicure. Mais de 25 anos de excelência com Karen Baralle. Agende pelo WhatsApp — horário marcado no KB Concept.",
       },
     ],
   }),
@@ -183,8 +184,9 @@ function Hero() {
 
             <p className="animate-fade-up delay-200 mt-7 max-w-xl mx-auto lg:mx-0 text-[15px] md:text-lg text-muted-foreground leading-relaxed">
               Após mais de 25 anos transformando cabelos, Karen Baralle concentra no{" "}
-              <span className="text-foreground">KB Concept</span> um salão exclusivo em Itanhaém —
-              cortes, alisamentos, mechas e atendimento técnico personalizado.
+              <span className="text-foreground">KB Concept</span> um salão completo em Itanhaém —
+              cabelo (cortes, coloração, mega hair, alisamentos) e{" "}
+              <span className="text-foreground">manicure</span>, com atendimento técnico personalizado.
             </p>
 
             <div className="animate-fade-up delay-300 mt-10 flex flex-col items-center lg:items-start gap-4">
@@ -242,6 +244,7 @@ function Marquee() {
     "Correção de Cor",
     "Cortes Sofisticados",
     "Alisamentos",
+    "Manicure",
   ];
   return (
     <InfiniteMarquee
@@ -320,7 +323,7 @@ function About() {
           <Reveal delay={200}>
             <p className="mt-6 md:mt-8 text-muted-foreground leading-relaxed text-[15px] md:text-base max-w-md lg:max-w-lg">
               Em um novo espaço pensado para receber com ainda mais carinho e exclusividade —
-              atendimento reservado e ambiente aconchegante para suas clientes.
+              cabelo e manicure no mesmo endereço, com atendimento reservado e ambiente aconchegante.
             </p>
           </Reveal>
         </div>
@@ -338,6 +341,11 @@ function Specialties() {
     { icon: Palette, title: "Correção de Cor", desc: "Resgate técnico de resultados anteriores com diagnóstico preciso e protocolo individualizado." },
     { icon: Scissors, title: "Cortes Sofisticados", desc: "Cortes desenhados sob medida para o formato do rosto, estilo e textura dos fios." },
     { icon: Droplets, title: "Alisamentos Personalizados", desc: "Tratamentos exclusivos para fios alinhados, brilhantes e com toque sedoso duradouro." },
+    {
+      icon: Hand,
+      title: "Manicure",
+      desc: "Unhas impecáveis com acabamento refinado — ideal para complementar seu dia de beleza no KB Concept, no mesmo salão.",
+    },
   ];
   return (
     <section id="especialidades" className="relative py-32 md:py-44 px-6 md:px-10 bg-card/40">
@@ -350,7 +358,8 @@ function Specialties() {
         </Reveal>
         <Reveal delay={100}>
           <h2 className="mt-6 text-center font-display text-4xl md:text-6xl leading-[1.05] max-w-3xl mx-auto">
-            Expertise refinada em cada <span className="italic gradient-gold-text">detalhe.</span>
+            Cabelo, manicure e cuidado em cada{" "}
+            <span className="italic gradient-gold-text">detalhe.</span>
           </h2>
         </Reveal>
 
@@ -437,7 +446,7 @@ function Footer() {
             <div className="font-display text-4xl gradient-gold-text">KB Concept</div>
           </div>
           <div className="mt-3 text-xs tracking-luxe uppercase text-muted-foreground">
-            Salão Premium · Itanhaém
+            Cabelo · manicure · Itanhaém
           </div>
           <p className="mt-6 text-sm text-muted-foreground max-w-sm leading-relaxed">
             Mais de 25 anos transformando mulheres através do poder de um cabelo bem feito.

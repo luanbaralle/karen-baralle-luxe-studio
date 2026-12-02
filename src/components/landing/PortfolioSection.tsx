@@ -56,9 +56,9 @@ export function PortfolioSection() {
 
             <p className="text-muted-foreground max-w-md md:ml-auto">
 
-              Trabalhos reais em loiros, mechas, cortes e alisamentos — o mesmo padrão de excelência
+              Trabalhos reais em loiros, mechas, cortes e alisamentos. No KB Concept você também encontra
 
-              que consolidou o KB Beauty Lounge, agora no KB Concept.
+              manicure no mesmo espaço — o padrão de excelência de sempre, em Itanhaém.
 
             </p>
 
